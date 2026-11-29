@@ -1,0 +1,61 @@
+{
+  "_readme": "Single source of truth for the site. Only add values confirmed from a driver label, a Celestion spec sheet or a measurement, and say which in 'source'. Leave unknowns as null.",
+  "models": [
+    {
+      "id": "sl6",
+      "name": "SL6",
+      "years": null,
+      "owned": true,
+      "spec_sheet": null,
+      "specs": {},
+      "notes": null
+    },
+    {
+      "id": "sl6s",
+      "name": "SL6S",
+      "years": null,
+      "owned": true,
+      "spec_sheet": null,
+      "specs": {},
+      "notes": null
+    },
+    {
+      "id": "sl600",
+      "name": "SL600",
+      "years": null,
+      "owned": true,
+      "spec_sheet": null,
+      "specs": {},
+      "notes": null
+    },
+    {
+      "id": "sl700",
+      "name": "SL700",
+      "years": null,
+      "owned": false,
+      "spec_sheet": "Original Celestion spec sheet (scan to follow)",
+      "specs": {},
+      "notes": null
+    },
+    {
+      "id": "sl700se",
+      "name": "SL700SE",
+      "years": null,
+      "owned": false,
+      "spec_sheet": "Original Celestion spec sheet (scan to follow)",
+      "specs": {},
+      "notes": null
+    },
+    {
+      "id": "c100",
+      "name": "Celestion 100",
+      "years": "1992",
+      "owned": true,
+      "related": true,
+      "spec_sheet": null,
+      "specs": {},
+      "notes": null
+    }
+  ],
+  "drivers": []
+}

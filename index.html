@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Celestion SL Series — drivers &amp; T numbers</title>
+    <meta name="description"
+        content="Reference for the Celestion SL loudspeaker range (SL6, SL6S, SL600, SL700, SL700SE) and the Celestion 100: driver T numbers, original spec sheets and notes from owned pairs.">
+    <meta name="keywords" content="Celestion, SL6, SL6S, SL600, SL700, SL700SE, Celestion 100, T number, driver, tweeter, woofer, spec sheet">
+    <meta name="author" content="Nick Adkinson">
+    <link rel="canonical" href="https://celestion.audiomission.co.uk/">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #fff;
+            --text: #0f172a;
+            --muted: #475569;
+            --brand: #2563eb;
+            --section: #f8fafc;
+            --border: #e2e8f0;
+            --shadow: 0 6px 18px rgba(2, 6, 23, .05);
+            --chip: #eef2ff;
+            --ok: #15803d;
+            --warn: #b45309;
+        }
+
+        html { scroll-behavior: smooth }
+
+        body {
+            margin: 0;
+            font-family: "DM Sans", system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, "Helvetica Neue", Arial;
+            color: var(--text);
+            background: var(--bg)
+        }
+
+        a { color: var(--brand) }
+
+        .nav {
+            position: sticky; top: 0; z-index: 50;
+            background: rgba(255, 255, 255, .85);
+            border-bottom: 1px solid var(--border);
+            backdrop-filter: saturate(180%) blur(8px)
+        }
+
+        .nav-inner {
+            display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
+            gap: .75rem; max-width: 1100px; margin: 0 auto; padding: .6rem 1rem
+        }
+
+        .menu a {
+            color: var(--muted); text-decoration: none; font-weight: 500;
+            padding: .35rem .55rem; border-radius: .5rem
+        }
+
+        .menu a:hover { color: var(--brand); background: var(--chip) }
+        .brand { font-weight: 700 }
+        .brand a { color: inherit; text-decoration: none }
+
+        .hero { max-width: 1100px; margin: 2rem auto 1rem; padding: 0 1rem }
+        .hero h1 { font-size: clamp(1.8rem, 3vw + 1rem, 2.6rem); margin: 0 0 .5rem }
+        .hero p { color: var(--muted); margin: 0 0 .6rem; line-height: 1.6; max-width: 75ch }
+
+        section { padding: 2.2rem 1rem }
+        .section-inner { max-width: 1100px; margin: 0 auto }
+
+        .section-head {
+            display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap;
+            gap: 1rem; margin-bottom: .9rem; border-bottom: 1px solid var(--border); padding-bottom: .4rem
+        }
+
+        h2 { margin: 0; font-size: clamp(1.4rem, 1.1vw + 1rem, 1.9rem) }
+        .note { color: var(--muted); font-size: .95rem }
+        .alt { background: var(--section) }
+
+        /* T-number lookup */
+        .search {
+            width: 100%; box-sizing: border-box; font: inherit; font-size: 1.05rem;
+            padding: .7rem .9rem; border: 1px solid var(--border); border-radius: .6rem;
+            margin-bottom: 1rem; background: #fff
+        }
+
+        .search:focus { outline: 2px solid var(--brand); outline-offset: 1px }
+
+        .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: .7rem; background: #fff; box-shadow: var(--shadow) }
+        table { width: 100%; border-collapse: collapse; font-size: .95rem }
+        th, td { text-align: left; padding: .6rem .75rem; border-bottom: 1px solid var(--border); vertical-align: top }
+        th { background: var(--section); font-weight: 600; white-space: nowrap }
+        tr:last-child td { border-bottom: 0 }
+        td.t { font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums }
+        .empty { color: var(--muted); text-align: center; padding: 1.5rem }
+
+        .chip {
+            display: inline-block; background: var(--chip); color: var(--brand); border-radius: 999px;
+            padding: .1rem .55rem; font-size: .8rem; font-weight: 500; margin: 0 .25rem .25rem 0; text-decoration: none
+        }
+
+        .status-confirmed { color: var(--ok); font-weight: 500 }
+        .status-unconfirmed { color: var(--warn); font-weight: 500 }
+
+        /* Models */
+        .models { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1rem }
+
+        .card {
+            border: 1px solid var(--border); border-radius: .7rem; background: #fff;
+            box-shadow: var(--shadow); padding: 1rem 1.1rem; scroll-margin-top: 4rem
+        }
+
+        .card h3 { margin: 0 0 .3rem; font-size: 1.3rem }
+        .card .meta { color: var(--muted); font-size: .9rem; margin-bottom: .6rem }
+        .card dl { display: grid; grid-template-columns: auto 1fr; gap: .3rem .8rem; margin: .4rem 0; font-size: .92rem }
+        .card dt { color: var(--muted) }
+        .card dd { margin: 0 }
+        .card h4 { margin: .8rem 0 .3rem; font-size: .95rem }
+        .card ul { margin: 0; padding-left: 1.1rem; font-size: .92rem }
+        .tbc { color: var(--muted); font-style: italic }
+
+        .prose p { line-height: 1.7; margin: .25rem 0 1rem; max-width: 75ch }
+
+        footer { border-top: 1px solid var(--border); padding: 1.4rem 1rem; color: var(--muted); font-size: .92rem }
+        footer .inner { max-width: 1100px; margin: 0 auto; display: flex; justify-content: space-between; gap: .75rem; flex-wrap: wrap }
+        footer a { color: var(--muted) }
+    </style>
+</head>
+
+<body>
+    <header class="nav">
+        <div class="nav-inner">
+            <div class="brand"><a href="#intro">Celestion SL Series</a></div>
+            <nav class="menu">
+                <a href="#lookup">T-number lookup</a>
+                <a href="#models">Models</a>
+                <a href="#about">About</a>
+                <a href="https://www.audiomission.co.uk/">Audio Mission</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="hero" id="intro">
+        <h1>Celestion SL Series — drivers &amp; T numbers</h1>
+        <p>A reference for the Celestion SL range: which driver (by Celestion T number) belongs in which model, what
+            the original spec sheets say, and notes from pairs on the bench. Built from original Celestion spec sheets
+            and my own SL6, SL6S, SL600 and Celestion 100 pairs.</p>
+        <p>Every entry says where it came from. If it isn't confirmed from a label, a spec sheet or a measurement,
+            it's marked as unconfirmed.</p>
+    </div>
+
+    <section id="lookup" class="alt">
+        <div class="section-inner">
+            <div class="section-head">
+                <h2>T-number lookup</h2>
+                <div class="note">Type a T number, model or driver type</div>
+            </div>
+            <input id="q" class="search" type="search" placeholder="e.g. T3xxx, SL600, tweeter" aria-label="Search drivers"
+                autocomplete="off">
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>T number</th>
+                            <th>Type</th>
+                            <th>Size</th>
+                            <th>Used in</th>
+                            <th>DCR</th>
+                            <th>Notes</th>
+                            <th>Source</th>
+                        </tr>
+                    </thead>
+                    <tbody id="drivers">
+                        <tr><td colspan="7" class="empty">Loading…</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <noscript><p class="note">The lookup needs JavaScript. The raw data is in
+                    <a href="data/celestion.json">data/celestion.json</a>.</p></noscript>
+        </div>
+    </section>
+
+    <section id="models">
+        <div class="section-inner">
+            <div class="section-head">
+                <h2>Models</h2>
+                <div class="note">SL range, plus the related Celestion 100</div>
+            </div>
+            <div class="models" id="model-list"></div>
+        </div>
+    </section>
+
+    <section id="about" class="alt">
+        <div class="section-inner">
+            <div class="section-head">
+                <h2>About</h2>
+                <div class="note">Sources &amp; corrections</div>
+            </div>
+            <div class="prose">
+                <p>Data comes from three places: original Celestion spec sheets (SL700 and SL700SE), the labels and
+                    stamps on drivers in pairs I own, and my own measurements. Original drivers were sometimes replaced
+                    at a service, so a T number seen in one pair isn't proof it was fitted from the factory. Where that's
+                    a possibility, the notes say so.</p>
+                <p>Have a T number, a spec sheet or a correction? Open an issue on the
+                    <a href="https://github.com/data-handler/celestion">GitHub repo</a>.</p>
+                <p class="note">This is an independent enthusiast site. It isn't affiliated with or endorsed by Celestion.
+                    Celestion is a trademark of its owner.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="inner">
+            <div>© 2026 Audio Mission · <a href="https://tools.audiomission.co.uk/">Speaker design tools</a></div>
+            <div><a href="#intro">Back to top ↑</a></div>
+        </div>
+    </footer>
+
+    <script>
+        const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        const tbc = '<span class="tbc">tbc</span>';
+
+        fetch('data/celestion.json')
+            .then(r => r.json())
+            .then(render)
+            .catch(() => {
+                document.getElementById('drivers').innerHTML =
+                    '<tr><td colspan="7" class="empty">Couldn\'t load the data.</td></tr>';
+            });
+
+        function render(data) {
+            const byId = Object.fromEntries(data.models.map(m => [m.id, m]));
+            const modelName = id => byId[id]?.name ?? id;
+
+            // Driver table
+            const tbody = document.getElementById('drivers');
+            const rows = data.drivers.map(d => {
+                const used = (d.models || []).map(u =>
+                    `<a class="chip" href="#${esc(u.model)}">${esc(modelName(u.model))}${u.position ? ' · ' + esc(u.position) : ''}</a>`).join('');
+                const status = d.confirmed
+                    ? '<span class="status-confirmed">Confirmed</span>'
+                    : '<span class="status-unconfirmed">Unconfirmed</span>';
+                const text = [d.t_number, d.type, d.size, ...(d.models || []).map(u => modelName(u.model) + ' ' + (u.position || '')), d.notes, d.source]
+                    .join(' ').toLowerCase();
+                return {
+                    text,
+                    html: `<tr><td class="t">${esc(d.t_number)}</td><td>${esc(d.type) || tbc}</td><td>${esc(d.size) || tbc}</td>
+                        <td>${used || tbc}</td><td>${esc(d.dcr) || tbc}</td><td>${esc(d.notes)}</td>
+                        <td>${status}<br><span class="note">${esc(d.source)}</span></td></tr>`
+                };
+            });
+
+            const q = document.getElementById('q');
+            const draw = () => {
+                const term = q.value.trim().toLowerCase();
+                const hits = rows.filter(r => !term || term.split(/\s+/).every(w => r.text.includes(w)));
+                tbody.innerHTML = hits.length
+                    ? hits.map(r => r.html).join('')
+                    : `<tr><td colspan="7" class="empty">${rows.length ? 'No drivers match that search.' : 'No drivers listed yet. T numbers are being collected from spec sheets and owned pairs.'}</td></tr>`;
+            };
+            q.addEventListener('input', draw);
+            draw();
+
+            // Model cards
+            document.getElementById('model-list').innerHTML = data.models.map(m => {
+                const drivers = data.drivers.filter(d => (d.models || []).some(u => u.model === m.id));
+                const specs = Object.entries(m.specs || {});
+                return `<article class="card" id="${esc(m.id)}">
+                    <h3>${esc(m.name)}</h3>
+                    <div class="meta">${m.years ? esc(m.years) : 'Years tbc'}${m.related ? ' · related model, not SL range' : ''}${m.owned ? ' · pair owned' : ''}</div>
+                    ${specs.length
+                        ? `<dl>${specs.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>`
+                        : '<p class="tbc">Specs to be added.</p>'}
+                    <h4>Drivers</h4>
+                    ${drivers.length
+                        ? `<ul>${drivers.map(d => {
+                            const u = d.models.find(x => x.model === m.id);
+                            return `<li><strong>${esc(d.t_number)}</strong> — ${esc(u.position || d.type || '')}${d.confirmed ? '' : ' <span class="status-unconfirmed">(unconfirmed)</span>'}</li>`;
+                        }).join('')}</ul>`
+                        : '<p class="tbc">T numbers to be added.</p>'}
+                    ${m.spec_sheet ? `<h4>Spec sheet</h4><p class="note">${esc(m.spec_sheet)}</p>` : ''}
+                    ${m.notes ? `<p>${esc(m.notes)}</p>` : ''}
+                </article>`;
+            }).join('');
+        }
+    </script>
+</body>
+
+</html>
