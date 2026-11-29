@@ -104,6 +104,24 @@
   ],
   "parts": [
     {
+      "number": "T3785",
+      "category": "driver",
+      "type": "Bass/mid unit",
+      "size": null,
+      "dcr": null,
+      "models": [{ "model": "sl600", "role": "Bass/mid unit" }],
+      "notes": "Ink-stamped T3785 on the magnet, with \"LV5\" stamped above it (meaning unknown). \"Celestion International, Ipswich England\" label. Cast-aluminium chassis, black cone with domed dust cap, roll surround, woven spider, red paint dot beside one terminal. A UK seller has listed a used SL600 bass/mid unit under the same number.",
+      "confirmed": true,
+      "source": "Magnet stamp on my own SL600 woofer",
+      "photos": [
+        { "full": "assets/photos/sl600/t3785-stamp.webp", "thumb": "assets/photos/sl600/t3785-stamp-sm.webp", "caption": "T3785 and LV5 stamps on the magnet" },
+        { "full": "assets/photos/sl600/t3785-back.webp", "thumb": "assets/photos/sl600/t3785-back-sm.webp", "caption": "Rear, with Celestion label and red terminal dot" },
+        { "full": "assets/photos/sl600/t3785-front.webp", "thumb": "assets/photos/sl600/t3785-front-sm.webp", "caption": "Front" },
+        { "full": "assets/photos/sl600/t3785-cone.webp", "thumb": "assets/photos/sl600/t3785-cone-sm.webp", "caption": "Cone, dust cap and surround" },
+        { "full": "assets/photos/sl600/t3785-side.webp", "thumb": "assets/photos/sl600/t3785-side-sm.webp", "caption": "Side: cast chassis, spider and magnet" }
+      ]
+    },
+    {
       "number": "T4024",
       "category": "speaker",
       "type": "Complete speaker",

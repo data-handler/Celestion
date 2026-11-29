@@ -48,6 +48,9 @@ Every part number (T numbers, SA boards, SP components) is one entry in `parts`:
 }
 ```
 
+Optionally add `photos`, each `{ "full": "...webp", "thumb": "...-sm.webp", "caption": "..." }`.
+They show on the model card and open in a lightbox.
+
 `category` is one of `driver`, `speaker` (complete speaker T number), `crossover` (board),
 `component` (individual crossover part) or `accessory` (cabinet, grille, stands).
 Use `value` for component values and `dcr` for measured DC resistance.
