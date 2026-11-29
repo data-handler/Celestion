@@ -48,7 +48,8 @@ Every part number (T numbers, SA boards, SP components) is one entry in `parts`:
 }
 ```
 
-Optionally add `photos`, each `{ "full": "...webp", "thumb": "...-sm.webp", "caption": "..." }`.
+Optionally add `links` (`[{ "label": "...", "url": "https://..." }]`) for outside sources such as forum
+threads, shown under the notes. Optionally add `photos`, each `{ "full": "...webp", "thumb": "...-sm.webp", "caption": "..." }`.
 They show on the model card and open in a lightbox.
 
 `category` is one of `driver`, `speaker` (complete speaker T number), `crossover` (board),

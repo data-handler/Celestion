@@ -726,7 +726,7 @@
                         <td data-label="Type">${esc(p.type) || tbc}</td>
                         <td data-label="Size / value">${size}</td>
                         <td data-label="Used in"><div class="used">${used || tbc}</div></td>
-                        <td data-label="Notes">${esc(p.notes)}${p.photos?.length ? `<br><a class="photo-link" href="#${esc(p.models?.[0]?.model)}">${p.photos.length} photo${p.photos.length > 1 ? 's' : ''} →</a>` : ''}</td>
+                        <td data-label="Notes">${esc(p.notes)}${(p.links || []).map(l => `<br><a class="photo-link" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join('')}${p.photos?.length ? `<br><a class="photo-link" href="#${esc(p.models?.[0]?.model)}">${p.photos.length} photo${p.photos.length > 1 ? 's' : ''} →</a>` : ''}</td>
                         <td data-label="Source">${status(p)}<span class="sub">${esc(p.source)}</span></td></tr>`
                 };
             });
