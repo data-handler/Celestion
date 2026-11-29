@@ -777,7 +777,7 @@
             // T numbers (and bare numbers stamped without the T) first, then SA/SP crossover parts, each in numeric order.
             const isT = n => /^(T|\d)/i.test(n);
             const parts = [...data.parts].sort((a, b) =>
-                (isT(b.number) - isT(a.number)) || a.number.localeCompare(b.number, 'en', { numeric: true }));
+                (isT(b.number) - isT(a.number)) || a.number.replace(/^T/i, '').localeCompare(b.number.replace(/^T/i, ''), 'en', { numeric: true }));
             const status = p => p.confirmed
                 ? '<span class="status ok">Confirmed</span>'
                 : '<span class="status warn">Unconfirmed</span>';
