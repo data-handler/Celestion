@@ -110,12 +110,32 @@
 
         .card h3 { margin: 0 0 .3rem; font-size: 1.3rem }
         .card .meta { color: var(--muted); font-size: .9rem; margin-bottom: .6rem }
-        .card dl { display: grid; grid-template-columns: auto 1fr; gap: .3rem .8rem; margin: .4rem 0; font-size: .92rem }
+        .card dl { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: .3rem .8rem; margin: .4rem 0; font-size: .92rem }
         .card dt { color: var(--muted) }
         .card dd { margin: 0 }
         .card h4 { margin: .8rem 0 .3rem; font-size: .95rem }
         .card ul { margin: 0; padding-left: 1.1rem; font-size: .92rem }
         .tbc { color: var(--muted); font-style: italic }
+
+        .filters { display: flex; flex-wrap: wrap; gap: .4rem; margin: -.4rem 0 1rem }
+
+        .filters button {
+            font: inherit; font-size: .9rem; cursor: pointer; border: 1px solid var(--border); background: #fff;
+            color: var(--muted); border-radius: 999px; padding: .3rem .8rem
+        }
+
+        .filters button[aria-pressed="true"] { background: var(--brand); border-color: var(--brand); color: #fff }
+        .count { color: var(--muted); font-size: .9rem; margin: .6rem 0 0 }
+
+        .card .tnum { font-weight: 700; color: var(--brand) }
+        .card details { margin-top: .6rem; border-top: 1px solid var(--border); padding-top: .5rem }
+        .card summary { cursor: pointer; font-weight: 600; font-size: .95rem }
+        .card details p { font-size: .92rem; line-height: 1.55; margin: .4rem 0 }
+
+        .sheet { display: flex; gap: .8rem; align-items: center; margin-top: .6rem; text-decoration: none; color: inherit }
+        .sheet img { width: 72px; height: auto; border: 1px solid var(--border); border-radius: .3rem; box-shadow: var(--shadow) }
+        .sheet span { font-size: .9rem }
+        .sheet:hover span { color: var(--brand) }
 
         .prose p { line-height: 1.7; margin: .25rem 0 1rem; max-width: 75ch }
 
@@ -151,28 +171,36 @@
         <div class="section-inner">
             <div class="section-head">
                 <h2>T-number lookup</h2>
-                <div class="note">Type a T number, model or driver type</div>
+                <div class="note">T numbers, plus SA/SP crossover part numbers</div>
             </div>
-            <input id="q" class="search" type="search" placeholder="e.g. T3xxx, SL600, tweeter" aria-label="Search drivers"
-                autocomplete="off">
+            <input id="q" class="search" type="search" placeholder="e.g. T4044, SL700, tweeter, 4.7 µF"
+                aria-label="Search part numbers" autocomplete="off">
+            <div class="filters" id="filters" role="group" aria-label="Filter by category">
+                <button type="button" data-cat="" aria-pressed="true">All</button>
+                <button type="button" data-cat="driver" aria-pressed="false">Drivers</button>
+                <button type="button" data-cat="speaker" aria-pressed="false">Complete speakers</button>
+                <button type="button" data-cat="crossover" aria-pressed="false">Crossover boards</button>
+                <button type="button" data-cat="component" aria-pressed="false">Crossover components</button>
+                <button type="button" data-cat="accessory" aria-pressed="false">Cabinets &amp; accessories</button>
+            </div>
             <div class="table-wrap">
                 <table>
                     <thead>
                         <tr>
-                            <th>T number</th>
+                            <th>Part no.</th>
                             <th>Type</th>
-                            <th>Size</th>
+                            <th>Size / value</th>
                             <th>Used in</th>
-                            <th>DCR</th>
                             <th>Notes</th>
                             <th>Source</th>
                         </tr>
                     </thead>
                     <tbody id="drivers">
-                        <tr><td colspan="7" class="empty">Loading…</td></tr>
+                        <tr><td colspan="6" class="empty">Loading…</td></tr>
                     </tbody>
                 </table>
             </div>
+            <p class="count" id="count"></p>
             <noscript><p class="note">The lookup needs JavaScript. The raw data is in
                     <a href="data/celestion.json">data/celestion.json</a>.</p></noscript>
         </div>
@@ -223,61 +251,90 @@
             .then(render)
             .catch(() => {
                 document.getElementById('drivers').innerHTML =
-                    '<tr><td colspan="7" class="empty">Couldn\'t load the data.</td></tr>';
+                    '<tr><td colspan="6" class="empty">Couldn\'t load the data.</td></tr>';
             });
 
         function render(data) {
             const byId = Object.fromEntries(data.models.map(m => [m.id, m]));
             const modelName = id => byId[id]?.name ?? id;
+            // T numbers first, then SA/SP crossover parts, each in numeric order.
+            const rank = n => /^T/i.test(n) ? 0 : 1;
+            const parts = [...data.parts].sort((a, b) => rank(a.number) - rank(b.number) || a.number.localeCompare(b.number, 'en', { numeric: true }));
+            const unconfirmed = p => p.confirmed ? '' : ' <span class="status-unconfirmed">(unconfirmed)</span>';
 
-            // Driver table
+            // Part-number table
             const tbody = document.getElementById('drivers');
-            const rows = data.drivers.map(d => {
-                const used = (d.models || []).map(u =>
-                    `<a class="chip" href="#${esc(u.model)}">${esc(modelName(u.model))}${u.position ? ' · ' + esc(u.position) : ''}</a>`).join('');
-                const status = d.confirmed
+            const rows = parts.map(p => {
+                const used = (p.models || []).map(u =>
+                    `<a class="chip" href="#${esc(u.model)}">${esc(modelName(u.model))}${u.role ? ' · ' + esc(u.role) : ''}</a>`).join('');
+                const status = p.confirmed
                     ? '<span class="status-confirmed">Confirmed</span>'
                     : '<span class="status-unconfirmed">Unconfirmed</span>';
-                const text = [d.t_number, d.type, d.size, ...(d.models || []).map(u => modelName(u.model) + ' ' + (u.position || '')), d.notes, d.source]
-                    .join(' ').toLowerCase();
+                const size = [p.size, p.value, p.dcr && `DCR ${p.dcr}`].filter(Boolean).map(esc).join('<br>');
+                const text = [p.number, p.type, p.size, p.value, p.category,
+                    ...(p.models || []).map(u => modelName(u.model) + ' ' + (u.role || '')), p.notes, p.source]
+                    .join(' ').toLowerCase().replace(/\s+/g, ' ');
                 return {
-                    text,
-                    html: `<tr><td class="t">${esc(d.t_number)}</td><td>${esc(d.type) || tbc}</td><td>${esc(d.size) || tbc}</td>
-                        <td>${used || tbc}</td><td>${esc(d.dcr) || tbc}</td><td>${esc(d.notes)}</td>
-                        <td>${status}<br><span class="note">${esc(d.source)}</span></td></tr>`
+                    cat: p.category, text,
+                    html: `<tr><td class="t">${esc(p.number)}</td><td>${esc(p.type) || tbc}</td><td>${size || '—'}</td>
+                        <td>${used || tbc}</td><td>${esc(p.notes)}</td>
+                        <td>${status}<br><span class="note">${esc(p.source)}</span></td></tr>`
                 };
             });
 
             const q = document.getElementById('q');
+            const filters = document.getElementById('filters');
+            const count = document.getElementById('count');
+            let cat = '';
             const draw = () => {
-                const term = q.value.trim().toLowerCase();
-                const hits = rows.filter(r => !term || term.split(/\s+/).every(w => r.text.includes(w)));
+                // Ignore spaces so "4.7µF" matches "4.7 µF" and "t 4044" matches "T4044".
+                const term = q.value.toLowerCase().replace(/\s+/g, ' ').trim();
+                const words = term ? term.split(' ') : [];
+                const hits = rows.filter(r => (!cat || r.cat === cat) &&
+                    words.every(w => r.text.includes(w) || r.text.replace(/ /g, '').includes(w)));
                 tbody.innerHTML = hits.length
                     ? hits.map(r => r.html).join('')
-                    : `<tr><td colspan="7" class="empty">${rows.length ? 'No drivers match that search.' : 'No drivers listed yet. T numbers are being collected from spec sheets and owned pairs.'}</td></tr>`;
+                    : `<tr><td colspan="6" class="empty">${rows.length ? 'Nothing matches that search.' : 'No part numbers listed yet.'}</td></tr>`;
+                count.textContent = `Showing ${hits.length} of ${rows.length} part numbers.`;
             };
             q.addEventListener('input', draw);
+            filters.addEventListener('click', e => {
+                const b = e.target.closest('button');
+                if (!b) return;
+                cat = b.dataset.cat;
+                filters.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+                draw();
+            });
             draw();
 
             // Model cards
             document.getElementById('model-list').innerHTML = data.models.map(m => {
-                const drivers = data.drivers.filter(d => (d.models || []).some(u => u.model === m.id));
+                const mine = parts.filter(p => (p.models || []).some(u => u.model === m.id));
+                const role = p => p.models.find(x => x.model === m.id).role || p.type;
+                const drivers = mine.filter(p => p.category === 'driver');
+                const others = mine.filter(p => !['driver', 'speaker', 'component'].includes(p.category));
                 const specs = Object.entries(m.specs || {});
+                const x = m.crossover;
+                const sheet = m.spec_sheet;
                 return `<article class="card" id="${esc(m.id)}">
                     <h3>${esc(m.name)}</h3>
-                    <div class="meta">${m.years ? esc(m.years) : 'Years tbc'}${m.related ? ' · related model, not SL range' : ''}${m.owned ? ' · pair owned' : ''}</div>
-                    ${specs.length
-                        ? `<dl>${specs.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>`
-                        : '<p class="tbc">Specs to be added.</p>'}
+                    <div class="meta">${m.t_number ? `<span class="tnum">${esc(m.t_number)}</span> · ` : ''}${m.years ? esc(m.years) : 'Years tbc'}${m.related ? ' · related model, not SL range' : ''}${m.owned ? ' · pair owned' : ''}</div>
                     <h4>Drivers</h4>
                     ${drivers.length
-                        ? `<ul>${drivers.map(d => {
-                            const u = d.models.find(x => x.model === m.id);
-                            return `<li><strong>${esc(d.t_number)}</strong> — ${esc(u.position || d.type || '')}${d.confirmed ? '' : ' <span class="status-unconfirmed">(unconfirmed)</span>'}</li>`;
-                        }).join('')}</ul>`
+                        ? `<ul>${drivers.map(p => `<li><strong>${esc(p.number)}</strong> — ${esc(role(p))}${p.size ? ', ' + esc(p.size) : ''}${unconfirmed(p)}</li>`).join('')}</ul>`
                         : '<p class="tbc">T numbers to be added.</p>'}
-                    ${m.spec_sheet ? `<h4>Spec sheet</h4><p class="note">${esc(m.spec_sheet)}</p>` : ''}
-                    ${m.notes ? `<p>${esc(m.notes)}</p>` : ''}
+                    ${sheet ? `<a class="sheet" href="${esc(sheet.pdf)}" target="_blank" rel="noopener">
+                        <img src="${esc(sheet.preview)}" alt="${esc(sheet.title)}" loading="lazy" width="72">
+                        <span>${esc(sheet.title)} (PDF)</span></a>` : ''}
+                    ${specs.length
+                        ? `<details><summary>Specifications</summary><dl>${specs.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl></details>`
+                        : '<p class="tbc">Specs to be added.</p>'}
+                    ${x ? `<details><summary>Crossover</summary>
+                        <p><strong>HF:</strong> ${esc(x.hf)}</p><p><strong>Bass:</strong> ${esc(x.bass)}</p>
+                        ${x.note ? `<p class="note">${esc(x.note)}</p>` : ''}</details>` : ''}
+                    ${others.length ? `<details><summary>Spare parts</summary><ul>${others.map(p =>
+                        `<li><strong>${esc(p.number)}</strong> — ${esc(role(p))}${unconfirmed(p)}</li>`).join('')}</ul></details>` : ''}
+                    ${m.notes ? `<details><summary>Notes</summary><p>${esc(m.notes)}</p></details>` : ''}
                 </article>`;
             }).join('');
         }

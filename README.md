@@ -15,34 +15,44 @@ from. Leave anything unknown as `null`.
 
 ```json
 {
-  "id": "sl600",
-  "name": "SL600",
-  "years": "1985–1989",
-  "owned": true,
-  "spec_sheet": "assets/spec-sheets/sl600.pdf",
-  "specs": { "Impedance": "8 Ω nominal", "Sensitivity": "82 dB/1W/1m" },
+  "id": "sl700",
+  "name": "SL700",
+  "t_number": "T4024",
+  "years": null,
+  "owned": false,
+  "spec_sheet": { "pdf": "assets/spec-sheets/sl700.pdf", "preview": "assets/spec-sheets/sl700-preview.webp", "title": "…" },
+  "specs": { "Impedance": "8 Ω", "Sensitivity": "82 dB SPL, 1 W at 1 m" },
+  "crossover": { "hf": "…", "bass": "…", "note": "…" },
   "notes": "Anything worth knowing."
 }
 ```
 
 `specs` is free-form: each key/value pair becomes a row on the model card.
 
-### Driver
+### Part
+
+Every part number (T numbers, SA boards, SP components) is one entry in `parts`:
 
 ```json
 {
-  "t_number": "T1234",
+  "number": "T4044",
+  "category": "driver",
   "type": "Tweeter",
-  "size": "25 mm",
-  "models": [{ "model": "sl600", "position": "HF" }],
-  "dcr": "5.6 Ω",
-  "notes": "Revision differences, known failures, replacements.",
+  "size": "32 mm (1¼\") aluminium dome",
+  "value": null,
+  "dcr": null,
+  "models": [{ "model": "sl700", "role": "HF unit" }],
+  "notes": "Revision differences, suffixes, replacements.",
   "confirmed": true,
-  "source": "Label on own SL600 pair (both speakers)"
+  "source": "SL700 spec sheet"
 }
 ```
 
-Set `confirmed` to `true` only when the T number has been read from a driver label or an original
+`category` is one of `driver`, `speaker` (complete speaker T number), `crossover` (board),
+`component` (individual crossover part) or `accessory` (cabinet, grille, stands).
+Use `value` for component values and `dcr` for measured DC resistance.
+
+Set `confirmed` to `true` only when the number has been read from a driver label or an original
 Celestion document.
 
 ## Assets
