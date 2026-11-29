@@ -40,11 +40,7 @@
       "t_number": "T4024",
       "years": null,
       "owned": false,
-      "spec_sheet": {
-        "pdf": "assets/spec-sheets/sl700.pdf",
-        "preview": "assets/spec-sheets/sl700-preview.webp",
-        "title": "Celestion SL700 technical specification & crossover sheet"
-      },
+      "spec_sheet": null,
       "specs": {
         "Low-frequency performance": "−3 dB at 63 Hz (free space)",
         "Sensitivity": "82 dB SPL, 1 W at 1 m (free space)",
@@ -73,11 +69,7 @@
       "t_number": "T4212",
       "years": null,
       "owned": false,
-      "spec_sheet": {
-        "pdf": "assets/spec-sheets/sl700se.pdf",
-        "preview": "assets/spec-sheets/sl700se-preview.webp",
-        "title": "Celestion 700 SE technical specification & crossover sheet"
-      },
+      "spec_sheet": null,
       "specs": {
         "Low-frequency performance": "−3 dB at 63 Hz (free space)",
         "Sensitivity": "82 dB SPL, 1 W at 1 m (free space)",

@@ -567,7 +567,7 @@
                 <ul class="stats" id="stats" aria-label="What's on this site">
                     <li><b>—</b> part numbers</li>
                     <li><b>—</b> models</li>
-                    <li><b>—</b> spec sheets</li>
+                    <li><b>—</b> confirmed</li>
                 </ul>
             </div>
         </div>
@@ -641,8 +641,8 @@
                             <a href="https://github.com/data-handler/celestion">GitHub repo</a>.</p>
                     </div>
                     <p class="aside">This is an independent enthusiast site. It isn't affiliated with or endorsed by
-                        Celestion. Celestion is a trademark of its owner. Spec sheets are reproduced for reference and
-                        repair.</p>
+                        Celestion. Celestion is a trademark of its owner. Details from Celestion documents are
+                        transcribed for reference and repair.</p>
                 </div>
             </div>
         </section>
@@ -693,9 +693,9 @@
                 : '<span class="status warn">Unconfirmed</span>';
 
             // Masthead stats
-            const sheets = data.models.filter(m => m.spec_sheet).length;
+            const confirmed = parts.filter(p => p.confirmed).length;
             document.getElementById('stats').innerHTML =
-                `<li><b>${parts.length}</b> part numbers</li><li><b>${data.models.length}</b> models</li><li><b>${sheets}</b> original spec sheets</li>`;
+                `<li><b>${parts.length}</b> part numbers</li><li><b>${data.models.length}</b> models</li><li><b>${confirmed}</b> confirmed from Celestion documents or labels</li>`;
 
             // Part-number table
             const tbody = document.getElementById('parts');
