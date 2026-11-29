@@ -128,14 +128,14 @@
       "size": null,
       "dcr": null,
       "models": [{ "model": "c100", "role": "Bass/mid unit" }],
-      "notes": "The magnet stamp reads \"26LA4 28016\" (some characters faint), with no T prefix. 4280 is taken as the part number (T4280 in Celestion's usual form): it follows on from the 700 SE's T4203 and T4212 of around 1990, and the surrounding characters look like the batch codes on other drivers. The top plate is embossed \"SP6550\". Newer \"Celestion, Ipswich England\" label; same cast chassis family and woven spider as the T3785 and T3902. Unlike those two, it has an extra open gap between the chassis' spider mount and the top plate, through which the copper-coloured voice coil can be seen. The gap is likely voice-coil venting: letting air reach the coil keeps it cooler, which reduces thermal compression and helps the woofer hold up at higher volume. Similar venting is reported in forum posts for the SL700SE's revised woofer. Not documented by Celestion for this driver. The surround appears to have a split near the frame.",
+      "notes": "The magnet stamp reads \"26LA 4280 16\" (some characters faint), with no T prefix. 4280 is taken as the part number (T4280 in Celestion's usual form): it follows on from the 700 SE's T4203 and T4212 of around 1990, and the surrounding characters look like the batch codes on other drivers. The top plate is embossed \"SP6550\". Newer \"Celestion, Ipswich England\" label; same cast chassis family and woven spider as the T3785 and T3902. Unlike those two, it has an extra open gap between the chassis' spider mount and the top plate, through which the copper-coloured voice coil can be seen. The gap is likely voice-coil venting: letting air reach the coil keeps it cooler, which reduces thermal compression and helps the woofer hold up at higher volume. Similar venting is reported in forum posts for the SL700SE's revised woofer. Not documented by Celestion for this driver. The surround appears to have a split near the frame.",
       "confirmed": false,
       "source": "Magnet stamp on my own Celestion 100 woofer; part number inferred from the stamp",
       "links": [
         { "label": "MTX: how venting below the spider cools the voice coil", "url": "https://international.mtx.com/library-spider-plateau-venting" }
       ],
       "photos": [
-        { "full": "assets/photos/c100/4280-stamp.webp", "thumb": "assets/photos/c100/4280-stamp-sm.webp", "caption": "Magnet stamp 26LA4 28016 (rotated to read), with newer Celestion label" },
+        { "full": "assets/photos/c100/4280-stamp.webp", "thumb": "assets/photos/c100/4280-stamp-sm.webp", "caption": "Magnet stamp 26LA 4280 16 (rotated to read), with newer Celestion label" },
         { "full": "assets/photos/c100/4280-side.webp", "thumb": "assets/photos/c100/4280-side-sm.webp", "caption": "Side: the extra gap above the SP6550 top plate shows the voice coil" },
         { "full": "assets/photos/c100/4280-surround.webp", "thumb": "assets/photos/c100/4280-surround-sm.webp", "caption": "Cone and surround, with a possible split near the frame" }
       ]
