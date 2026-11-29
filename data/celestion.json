@@ -104,6 +104,24 @@
   ],
   "parts": [
     {
+      "number": "4219",
+      "category": "driver",
+      "type": "Tweeter",
+      "size": null,
+      "dcr": null,
+      "models": [{ "model": "c100", "role": "HF unit" }],
+      "notes": "The magnet stamp reads roughly \"?8 M?A 4219 1?\" (some characters faint), with no T prefix: the same layout as the Celestion 100 woofer's \"26LA 4280 16\". 4219 is taken as the part number (T4219 in Celestion's usual form), just after the 700 SE's T4212. Newer bold \"Celestion, Ipswich England\" label, as on the 4280. Silver metal dome with a black fabric surround and flat lead-out strips. Stereophile's specifications list the Celestion 100 tweeter as a 32 mm (1¼\") aluminium dome (from a search summary; page not checked).",
+      "confirmed": false,
+      "source": "Magnet stamp on my own Celestion 100 tweeter; part number inferred from the stamp",
+      "links": [
+        { "label": "Stereophile: Celestion 100 specifications", "url": "https://www.stereophile.com/content/celestion-100-loudspeaker-specifications" }
+      ],
+      "photos": [
+        { "full": "assets/photos/c100/4219-back.webp", "thumb": "assets/photos/c100/4219-back-sm.webp", "caption": "Magnet stamp with 4219, and the newer Celestion label" },
+        { "full": "assets/photos/c100/4219-dome.webp", "thumb": "assets/photos/c100/4219-dome-sm.webp", "caption": "Dome assembly: metal dome, fabric surround and lead-out strips" }
+      ]
+    },
+    {
       "number": "4280",
       "category": "driver",
       "type": "Bass/mid unit",
