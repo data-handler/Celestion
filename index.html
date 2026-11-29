@@ -899,7 +899,9 @@
             const block = (title, body) => `<div class="block"><h4>${title}</h4>${body}</div>`;
             function panelHtml(m) {
                 const mine = partsFor(m.id);
-                const drivers = mine.filter(p => p.category === 'driver');
+                // Original drivers first, later replacements after them.
+                const isRepl = p => /replacement/i.test(roleIn(p, m.id));
+                const drivers = mine.filter(p => p.category === 'driver').sort((a, b) => isRepl(a) - isRepl(b));
                 const spares = mine.filter(p => ['crossover', 'accessory'].includes(p.category));
                 const photos = mine.flatMap(part => (part.photos || []).map(ph => ({ part, ph })));
                 const specs = Object.entries(m.specs || {});
