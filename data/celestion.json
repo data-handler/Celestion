@@ -110,13 +110,13 @@
       "size": null,
       "dcr": null,
       "models": [{ "model": "sl6s", "role": "HF unit" }],
-      "notes": "Ink-stamped \"T3901\" on the magnet, with \"JU15\" stamped below it (meaning unknown). Silver-coloured metal dome with a black roll surround; faceplate held by three hex socket screws, with two locating pins; voice-coil leads run out on a flexible tab to soldered tags. Mounted on a cast metal plate. A darker rectangle on the magnet looks like where a label used to be. Its number sits next to the SL6S bass/mid unit's T3902. The other tweeter in the pair is also T3901: its stamp is corroded in the photo but reads T3901 in person, with an \"F\" below, and it still has its Celestion label.",
+      "notes": "Ink-stamped \"T3901\" on the magnet, with \"JU15\" stamped below it (meaning unknown). Silver-coloured metal dome with a black roll surround; faceplate held by three hex socket screws, with two locating pins; voice-coil leads run out on a flexible tab to soldered tags. \"Celestion International\" label on the magnet, which has surface corrosion. Mounted on a cast metal plate. Its number sits next to the SL6S bass/mid unit's T3902.",
       "confirmed": true,
-      "source": "Magnet stamps on both tweeters in my SL6S pair",
+      "source": "Magnet stamp on my own SL6S tweeter",
       "photos": [
         { "full": "assets/photos/sl6s/t3901-stamp.webp", "thumb": "assets/photos/sl6s/t3901-stamp-sm.webp", "caption": "T3901 and JU15 stamps, on its mounting plate" },
         { "full": "assets/photos/sl6s/t3901-front.webp", "thumb": "assets/photos/sl6s/t3901-front-sm.webp", "caption": "Front: metal dome, roll surround and lead-out tab" },
-        { "full": "assets/photos/sl6s/t3901-second-magnet.webp", "thumb": "assets/photos/sl6s/t3901-second-magnet-sm.webp", "caption": "The pair's other tweeter, also T3901, with its Celestion label" }
+        { "full": "assets/photos/sl6s/t3901-second-magnet.webp", "thumb": "assets/photos/sl6s/t3901-second-magnet-sm.webp", "caption": "Magnet close-up: corroded stamp and Celestion label" }
       ]
     },
     {
