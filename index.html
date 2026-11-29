@@ -774,8 +774,8 @@
         function render(data) {
             const byId = Object.fromEntries(data.models.map(m => [m.id, m]));
             const modelName = id => byId[id]?.name ?? id;
-            // T numbers first, then SA/SP crossover parts, each in numeric order.
-            const isT = n => /^T/i.test(n);
+            // T numbers (and bare numbers stamped without the T) first, then SA/SP crossover parts, each in numeric order.
+            const isT = n => /^(T|\d)/i.test(n);
             const parts = [...data.parts].sort((a, b) =>
                 (isT(b.number) - isT(a.number)) || a.number.localeCompare(b.number, 'en', { numeric: true }));
             const status = p => p.confirmed
