@@ -110,13 +110,13 @@
       "size": null,
       "dcr": null,
       "models": [{ "model": "sl6s", "role": "HF unit" }],
-      "notes": "Ink-stamped \"T3901\" on the magnet, with \"JU15\" stamped below it (meaning unknown). Silver-coloured metal dome with a black roll surround; faceplate held by three hex socket screws, with two locating pins; voice-coil leads run out on a flexible tab to soldered tags. Mounted on a cast metal plate. A darker rectangle on the magnet looks like where a label used to be. Its number sits next to the SL6S bass/mid unit's T3902.",
+      "notes": "Ink-stamped \"T3901\" on the magnet, with \"JU15\" stamped below it (meaning unknown). Silver-coloured metal dome with a black roll surround; faceplate held by three hex socket screws, with two locating pins; voice-coil leads run out on a flexible tab to soldered tags. Mounted on a cast metal plate. A darker rectangle on the magnet looks like where a label used to be. Its number sits next to the SL6S bass/mid unit's T3902. The other tweeter in the pair still has its Celestion label; its stamp starts \"T3\" with an \"F\" below, and corrosion has taken the rest.",
       "confirmed": true,
       "source": "Magnet stamp on my own SL6S tweeter",
       "photos": [
         { "full": "assets/photos/sl6s/t3901-stamp.webp", "thumb": "assets/photos/sl6s/t3901-stamp-sm.webp", "caption": "T3901 and JU15 stamps, on its mounting plate" },
         { "full": "assets/photos/sl6s/t3901-front.webp", "thumb": "assets/photos/sl6s/t3901-front-sm.webp", "caption": "Front: metal dome, roll surround and lead-out tab" },
-        { "full": "assets/photos/sl6s/t3901-second-magnet.webp", "thumb": "assets/photos/sl6s/t3901-second-magnet-sm.webp", "caption": "Another tweeter magnet: stamp starts T3, rest lost to corrosion" }
+        { "full": "assets/photos/sl6s/t3901-second-magnet.webp", "thumb": "assets/photos/sl6s/t3901-second-magnet-sm.webp", "caption": "The pair's other SL6S tweeter: stamp starts T3, rest lost to corrosion" }
       ]
     },
     {
