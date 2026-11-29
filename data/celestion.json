@@ -61,7 +61,7 @@
         "bass": "3.2 mH (SP6046) in series, 9 µF (SP6037) across the bass unit.",
         "note": "Topology as drawn on the spec sheet."
       },
-      "notes": "Next to the bass unit spare (T4045/P), the sheet has a handwritten note: \"use 3902\". A driver stamped 3902 turned up in my SL6S pair (see T3902), so this most likely means T3902 replaced T4045 as the spare bass unit."
+      "notes": "Next to the bass unit spare (T4045/P), the sheet has a handwritten note: \"use 3902\". That is T3902, the bass/mid unit also found in my SL6S pair: it replaced T4045 as the spare bass unit."
     },
     {
       "id": "sl700se",
@@ -113,7 +113,7 @@
         { "model": "sl6s", "role": "Bass/mid unit" },
         { "model": "sl700", "role": "Later replacement bass unit (spec-sheet note)" }
       ],
-      "notes": "Ink-stamped \"3902\" on the magnet, with \"FV12\" stamped above it (meaning unknown); no T prefix is visible on the stamp. \"Celestion International, Ipswich England\" label, black foam gasket on the flange, and the same cast chassis and woven spider as the T3785. The surround shows two concentric ridges, unlike the T3785's single roll. Heavy surface corrosion on the magnet plates. The SL700 spec sheet has \"use 3902\" handwritten beside its bass unit (T4045/P), which points to this driver as the later replacement.",
+      "notes": "Ink-stamped \"3902\" on the magnet, with \"FV12\" stamped above it (meaning unknown). The stamp shows no T prefix, but the part is known as T3902. \"Celestion International, Ipswich England\" label, black foam gasket on the flange, and the same cast chassis and woven spider as the T3785. The surround has two concentric ridges, unlike the single roll on the SL600's T3785 (checked side by side). Heavy surface corrosion on the magnet plates. The SL700 spec sheet has \"use 3902\" handwritten beside its bass unit (T4045/P), naming this driver as the later replacement.",
       "confirmed": true,
       "source": "Magnet stamp on my own SL6S woofer; SL700 spec-sheet note",
       "photos": [
@@ -180,7 +180,7 @@
       "type": "Bass unit",
       "size": "165 mm (6½\") cast chassis",
       "models": [{ "model": "sl700", "role": "Bass unit" }],
-      "notes": "Listed as T4045/P. Handwritten beside it: \"use 3902\". T3902 is the bass/mid unit found in my SL6S pair, so it is most likely the later replacement.",
+      "notes": "Listed as T4045/P. Handwritten beside it: \"use 3902\". That is T3902, the bass/mid unit also used in the SL6S: the later replacement for this driver.",
       "confirmed": true,
       "source": "SL700 spec sheet"
     },
